@@ -1,0 +1,13 @@
+# Bằng chứng kiểm tra 8 phát hiện trong docs/agent-review.md (trước khi sửa)
+
+Lệnh chạy: dùng `startServer()` từ `tests/server-helper.js` (CSDL tạm) để gửi request thật tới server `server/index.js` cho từng phát hiện.
+
+Kết quả thực tế:
+#1 (2MB POST): status=201, body={"ok":true}, savedTitleLength=2097152
+#2 (weeks=100): status=400, body={"error":"Số tuần lặp phải là số nguyên từ 2 đến 12"}
+#3 (SQLi owner): status=200, count=0, body=[]
+#4 (Cancel Ha booking id=3): status=200, body={"ok":true,"id":3,"status":"cancelled","cancelledIds":[3]}
+#5 (Reschedule API exists): status=200, body={"ok":true,"id":1,"startTime":"10:00","endTime":"11:00"}
+#6 (Past date 2020-01-01): status=201, body={"ok":true}
+#7 (Cancel twice): first=200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]} | second=200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[]}
+#8 (roomId=9999): status=400, body={"error":"Thông tin chưa hợp lệ"}
